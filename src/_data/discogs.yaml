@@ -1,8 +1,8 @@
-last_synced: '2026-11-27T22:20:20.570Z'
+last_synced: '2026-12-02T12:30:55.186Z'
 username: socialspacious
 counts:
-  releases: 1096
-  tracks: 10804
+  releases: 1097
+  tracks: 10816
 releases:
   '18663':
     artist: Eric B. & Rakim
@@ -48728,4 +48728,57 @@ releases:
       - position: B3
         title: The Brute On His Knees
         duration: ''
+        artist: null
+  '39093033':
+    artist: Lanky
+    title: Wait
+    year: 2026
+    tracks:
+      - position: '1'
+        title: Close To
+        duration: '2:53'
+        artist: null
+      - position: '2'
+        title: Under The Pines
+        duration: '3:48'
+        artist: null
+      - position: '3'
+        title: May
+        duration: '2:54'
+        artist: null
+      - position: '4'
+        title: Wait
+        duration: '3:23'
+        artist: null
+      - position: '5'
+        title: Amazon
+        duration: '3:06'
+        artist: null
+      - position: '6'
+        title: Here Come The Rains
+        duration: '3:35'
+        artist: null
+      - position: '7'
+        title: Mystified
+        duration: '2:47'
+        artist: null
+      - position: '8'
+        title: Don't Know
+        duration: '2:07'
+        artist: null
+      - position: '9'
+        title: Voodoo
+        duration: '3:25'
+        artist: null
+      - position: '10'
+        title: Big Plans
+        duration: '2:45'
+        artist: null
+      - position: '11'
+        title: How Sweet
+        duration: '2:03'
+        artist: null
+      - position: '12'
+        title: Spring
+        duration: '4:10'
         artist: null
