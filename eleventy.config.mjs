@@ -41,7 +41,27 @@ export default function (eleventyConfig) {
   // (a passthrough copy can run before they exist on a cold build)
   eleventyConfig.on("eleventy.after", async ({ directories }) => {
     await cp(IMAGE_CACHE, path.join(directories.output, "img"), { recursive: true, force: false });
+    await checkLlmsLinks(directories.output);
   });
+
+  // llms.txt is generated from the site, but a link in it can still point at a
+  // page that doesn't exist (it once sent AI crawlers to /about/ and /gallery/).
+  // Warn at the end of every build, naming each link that doesn't resolve.
+  async function checkLlmsLinks(output) {
+    const { readFile, access } = await import("node:fs/promises");
+    const text = await readFile(path.join(output, "llms.txt"), "utf8").catch(() => "");
+    const site = "https://anaru.nz";
+    const exists = (f) => access(f).then(() => true, () => false);
+    const broken = [];
+    for (const [, url] of text.matchAll(/\]\((https:\/\/anaru\.nz[^)\s]*)\)/g)) {
+      const rel = decodeURIComponent(url.slice(site.length).split(/[?#]/)[0]).replace(/^\//, "");
+      const file = path.join(output, rel);
+      if (!(await exists(file)) && !(await exists(path.join(file, "index.html"))) && !(await exists(file + ".html"))) {
+        broken.push(url);
+      }
+    }
+    if (broken.length) console.warn(`[llms.txt] ${broken.length} link(s) don't resolve:\n  ${broken.join("\n  ")}`);
+  }
 
   // Show the year in the footer
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);

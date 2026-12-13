@@ -22,16 +22,8 @@
             "url": "{{ meta.url }}{{ page.url }}",
             "datePublished": "{{ page.date | date: '%Y-%m-%dT%H:%M:%SZ' }}",
             "dateModified": "{{ page.date | date: '%Y-%m-%dT%H:%M:%SZ' }}",
-            "author": {
-                "@type": "Person",
-                "name": "{{ meta.authorName }}",
-                "url": "{{ meta.url }}"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "{{ meta.siteName }}",
-                "url": "{{ meta.url }}"
-            },
+            "author": {% include "person-schema.liquid" %},
+            "publisher": { "@id": {{ meta.url | append: "/#person" | json }} },
             "description": "{{ pageDescription | escape }}"{% if ldImage %},
             "image": {
                 "@type": "ImageObject",

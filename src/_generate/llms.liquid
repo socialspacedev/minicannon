@@ -2,13 +2,19 @@
 permalink: llms.txt
 eleventyExcludeFromCollections: true
 ---
+{%- comment %}
+  Built from the site on every build: pages from the nav, apps from pages with a
+  `software_app` block, series from their tags, and every published post. Only the
+  prose at the top is written by hand. eleventy.config.mjs checks the links after
+  each build and warns about any that don't resolve.
+{% endcomment -%}
 # {{ meta.siteName }}
 
-> Personal site of {{ meta.authorName }} — music, film photography, and writing. Based in Aotearoa New Zealand.
+> Personal site of {{ meta.authorName }} — music, film photography, writing and small Mac apps. Based in Aotearoa New Zealand.
 
 ## About
 
-{{ meta.authorName }} (Anaru) is a New Zealander writing about music, photography, and daily life. The site is a personal blog and film photography portfolio, written in an informal, reflective style.
+{{ meta.authorName }} (Ānaru) is a New Zealander writing about music, photography, and daily life. The site is a personal blog and film photography portfolio, written in an informal, reflective style. He also presents the radio show Certain Sound on Otago Access Radio, and makes free, open-source Mac apps.
 
 ## Content
 
@@ -22,12 +28,29 @@ eleventyExcludeFromCollections: true
 - Location: Aotearoa New Zealand
 - Contact: {{ meta.mail }}
 
-## Docs
+## Pages
 
 - [Home]({{ meta.url }}/): Recent posts and site overview
-- [About]({{ meta.url }}/about/): Background and interests
-- [Photos]({{ meta.url }}/gallery/): Film photography gallery
+{%- assign navPages = collections.all | eleventyNavigation %}
+{%- for entry in navPages %}{% unless entry.hide %}
+{%- assign desc = "" %}{% for p in collections.all %}{% if p.url == entry.url %}{% assign desc = p.data.description %}{% endif %}{% endfor %}
+- [{{ entry.title }}]({{ meta.url }}{{ entry.url }}){% if desc != "" %}: {{ desc }}{% endif %}
+{%- endunless %}{% endfor %}
 - [RSS feed]({{ meta.url }}/feed.xml): Full-text RSS feed
+
+## Apps
+
+Free and open-source Mac apps by {{ meta.authorName }}, each named after a Stephen Cogle and Peter Stapleton song.
+{% for p in collections.all %}{% if p.data.software_app %}
+- [{{ p.data.title }}]({{ meta.url }}{{ p.url }}): {{ p.data.description }} Source: {{ p.data.software_app.source_url }}
+{%- endif %}{% endfor %}
+
+## Series
+
+- [Certain Sound]({{ meta.url }}/tags/certain-sound/): {{ collections["certain-sound"].size }} episodes of the radio show on Otago Access Radio, each with its tracklist
+- [Vinyl Vibes]({{ meta.url }}/tags/vinyl-vibes/): {{ collections["vinyl-vibes"].size }} playlists from Vinyl Vibes, a monthly night where people bring their favourite records to play to an audience
+
+## Posts
 {% for post in collections.all %}{% if post.data.layout == "article.liquid" and post.data.draft != true %}
 - [{{ post.data.title }}]({{ meta.url }}{{ post.url }}){% if post.data.description %}: {{ post.data.description }}{% endif %}
-{% endif %}{% endfor %}
+{%- endif %}{% endfor %}

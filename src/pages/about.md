@@ -4,6 +4,9 @@ title: About
 description: A little about me
 type: website
 layout: page.liquid
+heading: true
+heading_text: Pepeha
+profile_page: true
 keyword: about
 tags: pages
 permalink: '{{ title | slugify }}.html'
