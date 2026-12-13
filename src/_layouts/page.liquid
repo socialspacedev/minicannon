@@ -12,12 +12,12 @@ type: "website"
   <body>
     {% include "nav.liquid" %}
     <main id="main-content" data-pagefind-body>
-      {%- comment %} App pages show their icon above the title; `heading: true` adds the title as an h1, like Photos and Music. {% endcomment -%}
+      {%- comment %} App pages show their icon above the title; `heading: true` adds the title as an h1, like Photos and Music; `heading_hidden: true` keeps it for screen readers and search only. {% endcomment -%}
       {%- if icon %}
       <img class="app-icon" src="{{ icon }}" alt="" width="128" height="128">
       {%- endif %}
       {%- if heading %}
-      <h1{% if icon %} class="app-title"{% endif %}>{{ title }}</h1>
+      <h1{% if icon %} class="app-title"{% elsif heading_hidden %} class="sr-only"{% endif %}>{{ title }}</h1>
       {%- endif %}
       <div class="content" data-editable="text" data-prop="@content">
         {{ content }}

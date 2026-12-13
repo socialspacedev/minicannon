@@ -9,7 +9,7 @@ eleventyExcludeFromCollections: true
   xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
                       http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  {%- for page in collections.all %}
+  {%- for page in collections.all %}{% if page.data.sitemap !== false %}
   {% set absoluteUrl %}{{ page.url | url | absoluteUrl(meta.url) }}{% endset %}
   <url>
     <loc>{{ absoluteUrl }}</loc>
@@ -23,5 +23,5 @@ eleventyExcludeFromCollections: true
     <priority>0.80</priority>
     {% endif %}
   </url>
-  {%- endfor %}
+  {%- endif %}{% endfor %}
 </urlset>

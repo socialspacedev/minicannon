@@ -3,6 +3,7 @@
 
 <!-- Automated Description -->
 {% assign pageDescription = description | default: '' -%}{% assign pageDescription = pageDescription | default: meta.siteDescription -%}
+{%- if page_number_in_title and pagination.pageNumber > 0 %}{% assign pageNo = pagination.pageNumber | plus: 1 %}{% assign pageTitle = title | append: ' – page ' | append: pageNo | append: ' - ' | append: meta.siteName %}{% assign pageDescription = pageDescription | append: ' (page ' | append: pageNo | append: ')' %}{% endif -%}
 
 <!-- Page URL -->
 {% assign pageUrls = meta.url | append: page.url -%}
@@ -13,26 +14,22 @@
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": {% if profile_page %}"ProfilePage"{% else %}"WebPage"{% endif %},
     "@id": {{ pageUrls | json }},
     "url": {{ pageUrls | json }},
     "name": {{ pageTitle | json }},
     "description": {{ pageDescription | json }},
     "isPartOf": {
       "@type": "WebSite",
+      "@id": {{ meta.url | append: "/#website" | json }},
       "name": {{ meta.siteName | json }},
-      "url": {{ meta.url | json }}
+      "url": {{ meta.url | json }},
+      "author": { "@id": {{ meta.url | append: "/#person" | json }} }
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": {{ meta.authorName | json }},
-      "logo": {
-        "@type": "ImageObject",
-        "url": {{ meta.url | append: "/img/chill-ape.png" | json }},
-        "width": 1200,
-        "height": 900
-      }
-    }
+    {%- if profile_page %}
+    "mainEntity": {% include "person-schema.liquid" %},
+    {%- endif %}
+    "publisher": {% include "person-schema.liquid" %}
   }
 </script>
 {%- if software_app %}
@@ -54,11 +51,7 @@
       "price": "0",
       "priceCurrency": "NZD"
     },
-    "author": {
-      "@type": "Person",
-      "name": {{ meta.authorName | json }},
-      "url": {{ meta.url | json }}
-    }
+    "author": { "@id": {{ meta.url | append: "/#person" | json }} }
   }
 </script>
 {%- endif %}
