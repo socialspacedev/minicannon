@@ -37,6 +37,7 @@ It plays files from your Mac: **MP3, AAC/M4A (including Apple Lossless), WAV, AI
 
 ## What else it does
 
+* **Plan groups** from the show's length: tell it 56 minutes and it lays out 8 empty groups ready to fill
 * **Fade to Talk** ducks the music to a bed level and holds it there while you talk
 * **Fade Out** (the O key) takes a song out early when it runs long
 * **Loudness matching** across the whole show, plus an output fader with the level meter built into the fader itself
