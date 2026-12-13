@@ -1,11 +1,13 @@
-_schema: _schema
 source: src
 paths:
   uploads: img/
+  uploads_use_relative_path: false
 collections_config:
   posts:
     path: blog
     icon: post
+    disable_url: false
+    include_developer_files: false
     description: Blog posts about all things under the sun
     _enabled_editors:
       - content
@@ -15,8 +17,10 @@ collections_config:
         type: multiselect
         options:
           allow_create: true
-          empty_type: array
+          allow_empty: true
           values: data.taglist
+          required: false
+          empty_type: array
         cascade: true
     disable_add: false
     disable_add_folder: false
@@ -60,7 +64,8 @@ collections_config:
   pages:
     path: pages
     icon: article
-    filter: strict
+    disable_url: false
+    include_developer_files: false
     description: Fascinating pages of this 'ere website
     _enabled_editors:
       - visual
@@ -70,12 +75,14 @@ collections_config:
         type: multiselect
         options:
           allow_create: true
-          empty_type: array
+          allow_empty: true
           values:
             - music
             - media
             - personal
           value_key:
+          required: false
+          empty_type: array
         cascade: true
     disable_add: false
     disable_add_folder: false
@@ -92,12 +99,24 @@ collections_config:
     path: _data
     icon: settings_applications
     disable_url: true
+    include_developer_files: false
     description: Metadata for site layouts and other data
     _enabled_editors:
       - data
     disable_add: true
     disable_add_folder: true
     disable_file_actions: false
+assets_config:
+  images:
+    source:
+    path: img
+    name: Images
+    description:
+    icon: add_photo_alternate
+    documentation:
+    disable_upload_file: false
+    disable_file_actions: false
+    options:
 _enabled_editors:
   - visual
   - content
@@ -106,7 +125,7 @@ _inputs:
   music_featured:
     type: switch
     label: Feature on Music page
-    comment: "Show this post in the curated Music page grid"
+    comment: Show this post in the curated Music page grid
     cascade: true
   date:
     type: datetime
@@ -115,7 +134,14 @@ _inputs:
   image_file:
     type: file
     options:
+      disable_upload_file: false
+      disable_direct_input: false
+      disable_upload_file_in_file_browser: false
+      disable_file_actions_in_file_browser: false
       resize_style: cover
+      expandable: false
+      prevent_resize_existing_files: false
+      required: false
     cascade: true
   layout:
     type: auto
@@ -133,41 +159,49 @@ _inputs:
     type: array
     label: Photos
     cascade: true
-  "photos[*].image_file":
+  photos[*].image_file:
     type: image
     label: Photo
     cascade: true
-  "photos[*].alt":
+  photos[*].alt:
     type: text
     label: Alt text
     cascade: true
-  "photos[*].caption":
+  photos[*].caption:
     type: text
     label: Caption
     cascade: true
-  "photos[*].camera":
+  photos[*].camera:
     type: select
-    label: Camera
     options:
+      allow_empty: true
       values: data.camera
+      required: false
+    label: Camera
     cascade: true
-  "photos[*].lens":
+  photos[*].lens:
     type: select
-    label: Lens
     options:
+      allow_empty: true
       values: data.lens
+      required: false
+    label: Lens
     cascade: true
-  "photos[*].film":
+  photos[*].film:
     type: select
-    label: Film
     options:
+      allow_empty: true
       values: data.film
+      required: false
+    label: Film
     cascade: true
-  "photos[*].iso":
+  photos[*].iso:
     type: select
-    label: ISO
     options:
+      allow_empty: true
       values: data.iso
+      required: false
+    label: ISO
     cascade: true
   certain_sound:
     type: object
@@ -188,33 +222,34 @@ _inputs:
   certain_sound.oar_url:
     type: url
     label: OAR on-demand URL (this episode)
-    comment: "Optional — link to the episode's on-demand page on OAR"
+    comment: Optional — link to the episode's on-demand page on OAR
     cascade: true
   certain_sound.tracks:
     type: array
     label: Tracks
     cascade: true
-  "certain_sound.tracks[*].artist":
+  certain_sound.tracks[*].artist:
     type: text
     label: Artist
     cascade: true
-  "certain_sound.tracks[*].title":
+  certain_sound.tracks[*].title:
     type: text
     label: Song title
     cascade: true
-  "certain_sound.tracks[*].year":
+  certain_sound.tracks[*].year:
     type: number
     label: Year
     cascade: true
-  "certain_sound.tracks[*].note":
+  certain_sound.tracks[*].note:
     type: text
     label: Note
-    comment: "Optional — short comment about the track"
+    comment: Optional — short comment about the track
     cascade: true
-  "certain_sound.tracks[*].link":
+  certain_sound.tracks[*].link:
     type: url
     label: Track link
-    comment: "Optional — Bandcamp/label/release page. Bandcamp links are labelled \"Bandcamp\", others \"Listen\"."
+    comment: Optional — Bandcamp/label/release page. Bandcamp links are labelled
+      "Bandcamp", others "Listen".
     cascade: true
   vinyl_vibes:
     type: object
@@ -236,84 +271,128 @@ _inputs:
     type: array
     label: DJ sets
     cascade: true
-  "vinyl_vibes.sets[*].dj":
+  vinyl_vibes.sets[*].dj:
     type: text
     label: DJ name
     cascade: true
-  "vinyl_vibes.sets[*].slot":
+  vinyl_vibes.sets[*].slot:
     type: text
     label: Time slot
     cascade: true
-  "vinyl_vibes.sets[*].tracks":
+  vinyl_vibes.sets[*].tracks:
     type: array
-    label: Tracks
-    cascade: true
     options:
       structures:
+        style: select
         values:
-          - label: From my Discogs collection
+          - default: false
             icon: album
-            value: { discogs: null, youtube: null, duration: null }
+            label: From my Discogs collection
+            place_groups_below: false
+            tabbed: false
+            value:
+              discogs:
+              youtube:
+              duration:
           - label: Not in my collection
             icon: edit_note
-            value: { artist: null, title: null, year: null, duration: null, youtube: null, buy_url: null }
-            # Overrides the "(override)" wording — here these fields ARE the track
+            value:
+              artist:
+              title:
+              year:
+              duration:
+              youtube:
+              buy_url:
             _inputs:
-              artist: { type: text, label: Artist, options: { required: true } }
-              title: { type: text, label: Song title, options: { required: true } }
-              year: { type: text, label: Year }
+              artist:
+                type: text
+                options:
+                  required: true
+                label: Artist
+                cascade: true
+              title:
+                type: text
+                options:
+                  required: true
+                label: Song title
+                cascade: true
+              year:
+                type: text
+                label: Year
+                cascade: true
               buy_url:
                 type: url
                 label: Link (optional)
-                comment: "Bandcamp, label or release page."
-  "vinyl_vibes.sets[*].tracks[*].discogs":
+                comment: Bandcamp, label or release page.
+                cascade: true
+      disable_add: false
+      disable_remove: false
+      disable_reorder: false
+      required: false
+    label: Tracks
+    cascade: true
+  vinyl_vibes.sets[*].tracks[*].discogs:
     type: select
-    label: Track (from Discogs collection)
-    comment: "Search by artist or title. Picks fill artist, title, year, duration, and the Discogs link automatically at render time. Run `npm run discogs:sync` to refresh."
     options:
+      allow_empty: true
       values: data.discogs_picker
       value_key: value
-      text_key: label
+      required: false
+    label: Track (from Discogs collection)
+    comment: Search by artist or title. Picks fill artist, title, year, duration,
+      and the Discogs link automatically at render time. Run `npm run
+      discogs:sync` to refresh.
     cascade: true
-  "vinyl_vibes.sets[*].tracks[*].youtube":
+  vinyl_vibes.sets[*].tracks[*].youtube:
     type: text
     label: YouTube video ID (optional)
-    comment: "11-character ID from the YouTube URL — adds an inline player. Leave blank to use a matching Discogs video, if there is one."
+    comment: 11-character ID from the YouTube URL — adds an inline player. Leave
+      blank to use a matching Discogs video, if there is one.
     cascade: true
-  "vinyl_vibes.sets[*].tracks[*].artist":
+  vinyl_vibes.sets[*].tracks[*].artist:
     type: text
     label: Artist (override)
-    comment: "Optional — only fill if Discogs is wrong or the track isn't in your collection."
+    comment: Optional — only fill if Discogs is wrong or the track isn't in your
+      collection.
     cascade: true
-  "vinyl_vibes.sets[*].tracks[*].title":
+  vinyl_vibes.sets[*].tracks[*].title:
     type: text
     label: Song title (override)
-    comment: "Optional — only fill if Discogs is wrong or the track isn't in your collection."
+    comment: Optional — only fill if Discogs is wrong or the track isn't in your
+      collection.
     cascade: true
-  "vinyl_vibes.sets[*].tracks[*].year":
+  vinyl_vibes.sets[*].tracks[*].year:
     type: text
     label: Year (override)
-    comment: "Optional — only fill if Discogs is wrong or missing the year. Leave blank to inherit the release year."
+    comment: Optional — only fill if Discogs is wrong or missing the year. Leave
+      blank to inherit the release year.
     cascade: true
-  "vinyl_vibes.sets[*].tracks[*].duration":
+  vinyl_vibes.sets[*].tracks[*].duration:
     type: text
     label: Duration (override)
-    comment: "e.g. 3:45 — Optional, only fill if Discogs is missing the duration."
+    comment: e.g. 3:45 — Optional, only fill if Discogs is missing the duration.
     cascade: true
-  "vinyl_vibes.sets[*].tracks[*].buy_url":
+  vinyl_vibes.sets[*].tracks[*].buy_url:
     type: url
     label: Discogs URL (override)
-    comment: "Optional — only fill if you'd rather link somewhere other than the auto-derived Discogs release page (e.g., Bandcamp, label page)."
+    comment: Optional — only fill if you'd rather link somewhere other than the
+      auto-derived Discogs release page (e.g., Bandcamp, label page).
     cascade: true
 _editables:
   text:
     allow_custom_markup: true
     remove_custom_markup: false
     bold: true
+    copyformatting: false
     italic: true
+    link: true
     redo: true
     removeformat: true
+    strike: false
+    subscript: false
+    superscript: false
     underline: true
+    undo: false
   block:
     allow_custom_markup: false
     remove_custom_markup: false
@@ -321,17 +400,25 @@ _editables:
     bold: true
     bulletedlist: true
     code: true
+    copyformatting: false
     embed: true
+    expandable: false
     format: p h3
     horizontalrule: true
     image: true
     image_size_attributes: true
+    indent: false
     italic: true
+    link: true
     numberedlist: true
+    outdent: false
     redo: true
+    removeformat: true
     resize_style: contain
     snippet: true
     strike: true
+    subscript: false
+    superscript: false
     table: true
     underline: true
     undo: true
@@ -345,6 +432,7 @@ _editables:
     code: true
     copyformatting: true
     embed: true
+    expandable: false
     format: p h1 h2 h3 h4 h5 h6 pre address div
     horizontalrule: true
     image: true
@@ -488,22 +576,30 @@ _snippets:
       Camera:
         type: select
         options:
+          allow_empty: true
           values: data.camera
+          required: false
         cascade: true
       Lens:
         type: select
         options:
+          allow_empty: true
           values: data.lens
+          required: false
         cascade: true
       Film:
         type: select
         options:
+          allow_empty: true
           values: data.film
+          required: false
         cascade: true
       ISO:
         type: select
         options:
+          allow_empty: true
           values: data.iso
+          required: false
         cascade: true
       trim_bottom_left:
         type: auto
@@ -562,11 +658,12 @@ _snippets:
     _inputs:
       Image:
         type: image
-        comment: "App or website screenshot — kept full size and sharp (use Block image for photos)"
+        comment: App or website screenshot — kept full size and sharp (use Block image
+          for photos)
         cascade: true
       Alt:
         type: text
-        comment: "Describe what's on screen for people using screen readers"
+        comment: Describe what's on screen for people using screen readers
         cascade: true
       Caption:
         type: text
@@ -582,10 +679,10 @@ _snippets:
         - editor_key: URL or ID
           type: string
     _inputs:
-      "URL or ID":
+      URL or ID:
         type: text
         label: YouTube URL or video ID
-        comment: "Paste a full YouTube URL or the 11-character video ID"
+        comment: Paste a full YouTube URL or the 11-character video ID
         cascade: true
   my_bandcamp_snippet:
     template: eleventy_liquid_shortcode_positional_args
@@ -604,14 +701,17 @@ _snippets:
       url:
         type: url
         label: Bandcamp page URL
-        comment: "Paste the Bandcamp album or track page URL — e.g. https://artist.bandcamp.com/album/title"
+        comment: Paste the Bandcamp album or track page URL — e.g.
+          https://artist.bandcamp.com/album/title
         cascade: true
       embed:
         type: text
         label: Bandcamp ID
-        comment: "On Bandcamp: Share / Embed → Embed this album/track. Copy the part like track=1234567890 (or album=…) from the code. Without it, the post shows a plain Bandcamp link."
-        required: true
+        comment: 'On Bandcamp: Share / Embed → Embed this album/track. Copy the part
+          like track=1234567890 (or album=…) from the code. Without it, the post
+          shows a plain Bandcamp link.'
         cascade: true
+        required: true
   my_audio_snippet:
     template: eleventy_liquid_shortcode_positional_args
     inline: false
@@ -627,15 +727,22 @@ _snippets:
     _inputs:
       src:
         type: file
-        label: Audio file
-        comment: "Upload or pick an M4A / MP3 file (placed under src/audio/)"
         options:
-          path: src/audio
+          disable_upload_file: false
+          disable_direct_input: false
+          disable_upload_file_in_file_browser: false
+          disable_file_actions_in_file_browser: false
+          resize_style: contain
+          expandable: false
+          prevent_resize_existing_files: false
+          required: false
+        label: Audio file
+        comment: Upload or pick an M4A / MP3 file (placed under src/audio/)
         cascade: true
       caption:
         type: text
         label: Caption
-        comment: "Optional caption shown below the player"
+        comment: Optional caption shown below the player
         cascade: true
 data_config:
   camera:
