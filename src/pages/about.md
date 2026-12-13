@@ -5,7 +5,7 @@ description: A little about me
 type: website
 layout: page.liquid
 heading: true
-heading_text: Pepeha
+heading_hidden: true
 profile_page: true
 keyword: about
 tags: pages
@@ -15,6 +15,8 @@ eleventyNavigation:
   title: About
   order: 1
 ---
+## Pepeha
+
 <div class="pepeha">
   <p>Kia ora tātou</p>
   <p>Ngā mihi au ki te maunga ō Maungakiekie</p>
