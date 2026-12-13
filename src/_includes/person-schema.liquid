@@ -1,0 +1,22 @@
+{%- comment %}
+  Who writes this site, as one schema.org Person shared by every page (same @id), so
+  search engines and AI assistants can tie the posts, the apps and these profiles to
+  one person. sameAs lists only profiles linked from the footer (plus GitHub, home of
+  the apps); add Bluesky/Mastodon here once their full profile URLs are settled.
+{% endcomment -%}
+{
+      "@type": "Person",
+      "@id": {{ meta.url | append: "/#person" | json }},
+      "name": {{ meta.authorName | json }},
+      "alternateName": "Ānaru",
+      "url": {{ meta.url | json }},
+      "image": {{ meta.url | append: meta.defaultImage | json }},
+      "sameAs": [
+        {{ "https://github.com/" | append: meta.githubUser | json }},
+        {{ "https://instagram.com/" | append: meta.instagramUser | json }},
+        {{ "https://www.threads.net/" | append: meta.threadsUser | json }},
+        {{ "https://www.linkedin.com/in/" | append: meta.linkedinkUser | append: "/" | json }},
+        {{ "https://last.fm/user/" | append: meta.lastfmUser | append: "/" | json }},
+        {{ "https://facebook.com/" | append: meta.facebookUser | json }}
+      ]
+    }

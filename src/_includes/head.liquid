@@ -7,6 +7,8 @@
   Automated Description
 {% endcomment %}
 {% assign pageDescription = description | default: '' -%}{% assign pageDescription = pageDescription | default: '' -%}
+{%- comment %} Blog index pages 2+ say which page they are (page_number_in_title in blog.md) {% endcomment -%}
+{%- if page_number_in_title and pagination.pageNumber > 0 %}{% assign pageNo = pagination.pageNumber | plus: 1 %}{% assign pageTitle = title | append: ' – page ' | append: pageNo | append: ' - ' | append: meta.siteName %}{% assign pageDescription = pageDescription | append: ' (page ' | append: pageNo | append: ')' %}{% endif -%}
 
 {% comment %}
   Page URL
@@ -30,7 +32,7 @@
     {% comment %}
       Robot
     {% endcomment %}
-  <meta name="robots" content="{{ meta.robots }}" />
+  <meta name="robots" content="{{ robots | default: meta.robots }}" />
 
     {% comment %}
       Author
